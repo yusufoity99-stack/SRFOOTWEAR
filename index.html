@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SR Footwear — Official Store Showcase | Azamgarh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f6f2;
+      --surface: #ffffff;
+      --ink: #1e1a16;
+      --muted: #6e655c;
+      --accent: #5c4331;
+      --accent-dark: #3f2d20;
+      --taupe: #eae3d8;
+      --border: #e5ddd1;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(30, 26, 22, 0.06);
+      --shadow-hover: 0 16px 40px rgba(30, 26, 22, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    /* Top Notice Bar */
+    .topbar {
+      background: var(--ink);
+      color: #f4efe8;
+      font-size: 0.82rem;
+      text-align: center;
+      padding: 8px 16px;
+      letter-spacing: 0.02em;
+    }
+    .topbar a { color: #e2c8a8; text-decoration: none; font-weight: 600; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-logo-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .brand-text strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      line-height: 1.1;
+    }
+    .brand-text span {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    nav {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--accent); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-light { background: #fff; color: var(--ink); }
+    .btn-light:hover { background: var(--taupe); }
+
+    /* Container */
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
+    .hero {
+      max-width: 1220px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+    .hero-card {
+      background: linear-gradient(125deg, #3b2d22 0%, #5c4331 55%, #84654e 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 64px 48px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: var(--shadow-hover);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 1rem;
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-side {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 24px;
+      backdrop-filter: blur(6px);
+    }
+    .hero-side h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+    .hero-side p { font-size: 0.9rem; margin-bottom: 10px; }
+    .hero-side strong { color: #f6dec1; }
+
+    /* Highlight 3-Column Row */
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin: 28px auto 0;
+    }
+    .highlight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .highlight-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+    .highlight-card.dark { background: #261f1a; color: #fff; border-color: #261f1a; }
+    .highlight-card.warm { background: #efe6d8; }
+    .highlight-card span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+    .highlight-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      margin: 10px 0 8px;
+    }
+    .highlight-card p { font-size: 0.88rem; opacity: 0.85; margin-bottom: 18px; }
+
+    /* Section Headings */
+    .section { padding: 64px 0 0; }
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 32px;
+    }
+    .section-head h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      margin-bottom: 8px;
+    }
+    .section-head p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+    .search-input, .brand-select {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: var(--bg);
+      color: var(--ink);
+      outline: none;
+    }
+    .search-input { min-width: 220px; flex: 1; max-width: 320px; }
+    .search-input:focus, .brand-select:focus { border-color: var(--accent); }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .pill.active, .pill:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+    .card-media {
+      position: relative;
+      height: 210px;
+      background: #f3efe9;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 16px;
+    }
+    .card-media img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .fallback-svg {
+      width: 96px;
+      height: 96px;
+      color: var(--accent);
+      opacity: 0.45;
+      display: none;
+    }
+    .brand-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-cat {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .card-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .price { font-size: 1.15rem; font-weight: 700; color: var(--accent-dark); }
+    .mrp-note { font-size: 0.74rem; color: var(--muted); }
+    .discount-note {
+      font-size: 0.78rem;
+      color: #2f6d42;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .card-actions {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .card-actions .btn { padding: 9px 10px; font-size: 0.8rem; }
+
+    /* Bento Grid */
+    .bento {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+    }
+    .bento-right {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 20px;
+    }
+    .bento-box {
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 200px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .bento-box.tall {
+      min-height: 420px;
+      background: linear-gradient(160deg, #2d241e, #5c4331);
+      color: #fff;
+      border: none;
+    }
+    .bento-box.light { background: #fff; }
+    .bento-box.sand { background: #ece2d3; }
+    .bento-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+    .bento-box p { font-size: 0.9rem; opacity: 0.85; margin-bottom: 16px; }
+
+    /* Store Details */
+    .store-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      box-shadow: var(--shadow);
+    }
+    .store-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      margin-bottom: 16px;
+    }
+    .detail-row {
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-row:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+    .detail-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .detail-val { font-size: 0.98rem; font-weight: 600; color: var(--ink); }
+    .store-cta {
+      background: var(--taupe);
+      border-radius: 18px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+    .store-cta h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+    }
+    .store-cta p { font-size: 0.9rem; color: var(--muted); }
+    .phone-list { display: grid; gap: 10px; margin-top: 6px; }
+
+    /* Footer */
+    footer {
+      margin-top: 72px;
+      background: var(--ink);
+      color: #d6cdc2;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    footer p { font-size: 0.86rem; margin-top: 8px; }
+
+    /* Modal & Form */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 14, 11, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 20px;
+      max-width: 470px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      border: none;
+      background: transparent;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .modal h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+    .modal p { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
+    .buyer-fields {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .buyer-fields label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: grid;
+      gap: 4px;
+    }
+    .buyer-fields input {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: var(--bg);
+      color: var(--ink);
+      outline: none;
+    }
+    .buyer-fields input:focus { border-color: var(--accent); }
+    .choice-group {
+      margin-top: 16px;
+      display: grid;
+      gap: 10px;
+    }
+    .choice-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .modal-actions { display: grid; gap: 8px; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border-radius: 16px;
+      border: 1px dashed var(--border);
+    }
+
+    @media (max-width: 900px) {
+      .hero-card, .highlights, .bento, .store-card { grid-template-columns: 1fr; }
+      .hero-card { padding: 40px 26px; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    In-Store &amp; Phone Orders Only — Call <a href="tel:8181052104">8181052104</a> or <a href="tel:9305154244">9305154244</a> &bull; Pay on Delivery / In-Store
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">
+        <div class="brand-logo-wrap">
+          <img src="images/sr-logo.png" alt="SR Footwear Logo" onerror="this.style.display='none'; this.parentElement.textContent='SR';" />
+        </div>
+        <div class="brand-text">
+          <strong>SR Footwear</strong>
+          <span>Azamgarh &bull; Quality Footwear</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#collections">Collections</a>
+        <a href="#recommended">Recommended</a>
+        <a href="#store-details">Store Details</a>
+      </nav>
+      <a href="tel:8181052104" class="btn btn-primary">Call Store</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <div>
+        <span class="hero-eyebrow">Official Store Showcase</span>
+        <h1>Footwear That Defies Your Everyday Look</h1>
+        <p>Explore genuine slippers, sandals, school shoes, and sports shoes from trusted brands at SR Footwear. Browse our catalog and call or DM on WhatsApp to reserve or order directly from our store.</p>
+        <div class="hero-actions">
+          <a href="#collections" class="btn btn-light">Browse Catalog</a>
+          <a href="#store-details" class="btn btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.4);">Store Details</a>
+        </div>
+      </div>
+      <div class="hero-side">
+        <h3>Offline Store Ordering</h3>
+        <p>Online checkout is not available. Tap Order Now on any item to choose a phone call or send a WhatsApp inquiry with your details.</p>
+        <p><strong>Founder:</strong> Mr. Waseek Ahmed Khan</p>
+        <p><strong>Location:</strong> Baz Bahadur, Azamgarh</p>
+      </div>
+    </div>
+
+    <div class="highlights">
+      <div class="highlight-card dark">
+        <div>
+          <span>Top Comfort</span>
+          <h3>Daily Slippers &amp; Slides</h3>
+          <p>Durable EVA, PU, and Hawaii slippers from Aqualite, APL, and Relaxo / Bahamas.</p>
+        </div>
+        <a href="#collections" class="btn btn-light" onclick="filterByCat('Slippers')">View Slippers</a>
+      </div>
+      <div class="highlight-card warm">
+        <div>
+          <span>Everyday Classic</span>
+          <h3>Stylish Men's Sandals</h3>
+          <p>Kolhapuri, double-buckle, and DIP sandals designed for comfort and long wear.</p>
+        </div>
+        <a href="#collections" class="btn btn-primary" onclick="filterByCat('Sandals')">View Sandals</a>
+      </div>
+      <div class="highlight-card">
+        <div>
+          <span>School &amp; Sports</span>
+          <h3>Built for Performance</h3>
+          <p>Dependable Ekta school shoes and lightweight Sparx running shoes for all ages.</p>
+        </div>
+        <a href="#collections" class="btn btn-outline" onclick="filterByCat('Shoes')">View Shoes</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="collections" class="section">
+      <div class="section-head">
+        <h2>Newly Dropped Collections</h2>
+        <p>Estimated market value is shown on every item. In-store discounts are available upon inquiry.</p>
+      </div>
+
+      <div class="controls">
+        <input id="searchInput" class="search-input" type="text" placeholder="Search shoes, slippers, or brands..." />
+        <div class="pills" id="categoryPills">
+          <button class="pill active" data-cat="All">All</button>
+          <button class="pill" data-cat="Slippers">Slippers</button>
+          <button class="pill" data-cat="Sandals">Sandals</button>
+          <button class="pill" data-cat="Shoes">Shoes</button>
+        </div>
+        <select id="brandSelect" class="brand-select">
+          <option value="All">All Brands</option>
+          <option value="Aqualite">Aqualite</option>
+          <option value="APL">APL</option>
+          <option value="Flite">Flite</option>
+          <option value="Sparx / Relaxo">Sparx / Relaxo</option>
+          <option value="Bahamas / Relaxo">Bahamas / Relaxo</option>
+          <option value="Ekta / Ektara">Ekta / Ektara</option>
+        </select>
+      </div>
+
+      <div id="productGrid" class="grid"></div>
+    </section>
+
+    <section id="recommended" class="section">
+      <div class="section-head">
+        <h2>Most Recommended Collections For You</h2>
+        <p>Trusted everyday picks from our Azamgarh store shelves.</p>
+      </div>
+      <div class="bento">
+        <div class="bento-box tall">
+          <h3>Performance Sports Shoes</h3>
+          <p>Breathable mesh uppers and cushioned soles for running, walking, and daily training.</p>
+          <div><a href="#collections" class="btn btn-light" onclick="filterByCat('Shoes')">Explore Shoes</a></div>
+        </div>
+        <div class="bento-right">
+          <div class="bento-box light">
+            <h3>Durable School Shoes</h3>
+            <p>Classic black lace-up and velcro styles built to last through the school year.</p>
+            <div><a href="#collections" class="btn btn-outline" onclick="filterByCat('Shoes')">View School Range</a></div>
+          </div>
+          <div class="bento-box sand">
+            <h3>All-Weather Slides &amp; Flip-Flops</h3>
+            <p>Easy-to-clean EVA and Hawaii styles for home and outdoor comfort.</p>
+            <div><a href="#collections" class="btn btn-primary" onclick="filterByCat('Slippers')">View Slippers</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="store-details" class="section">
+      <div class="section-head">
+        <h2>Store Details</h2>
+        <p>Visit us in Azamgarh or call directly to check stock and pricing.</p>
+      </div>
+      <div class="store-card">
+        <div class="store-info">
+          <h3>SR Footwear</h3>
+          <div class="detail-row">
+            <div class="detail-label">Founder / Shopkeeper</div>
+            <div class="detail-val">Mr. Waseek Ahmed Khan</div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-label">Address</div>
+            <div class="detail-val">Near M. Bharati School, Baz Bahadur, Azamgarh, Uttar Pradesh</div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-label">Phone Numbers</div>
+            <div class="detail-val">8181052104 &bull; 9305154244</div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-label">Available Brands</div>
+            <div class="detail-val">Aqualite, Tuff Shoe, Ektara (Ekta), Flite, APL, Relaxo (Sparx / Bahamas)</div>
+          </div>
+        </div>
+        <div class="store-cta">
+          <h4>Order Directly by Phone</h4>
+          <p>Online ordering is not available. Call or message us on WhatsApp with the product name to reserve your size. Pay on delivery or in-store.</p>
+          <div class="phone-list">
+            <a href="tel:8181052104" class="btn btn-primary">Call 8181052104</a>
+            <a href="tel:9305154244" class="btn btn-outline" style="background:#fff;">Call 9305154244</a>
+            <a href="https://wa.me/918181052104?text=Hello%20SR%20Footwear%20(Owner%3A%20Mr.%20Waseek%20Ahmed%20Khan)%2C%20I%20would%20like%20to%20inquire%20about%20shoes%20or%20slippers." target="_blank" rel="noopener" class="btn btn-outline" style="background:#fff;">WhatsApp Inquiry</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong style="font-family:'Playfair Display',serif; font-size:1.25rem; color:#fff;">SR Footwear</strong>
+    <p>Near M. Bharati School, Baz Bahadur, Azamgarh, Uttar Pradesh</p>
+    <p>&copy; 2026 SR Footwear. All rights reserved.</p>
+  </footer>
+
+  <!-- Order & Details Modal -->
+  <div id="orderModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <button class="modal-close" id="closeModal" aria-label="Close">&times;</button>
+      <h3 id="modalTitle">Order Options</h3>
+      <p id="modalDesc">Online checkout is not available. Choose a phone call or enter your name and phone number to DM on WhatsApp.</p>
+      <div id="modalDetails" style="background:var(--bg); padding:14px; border-radius:12px; font-size:0.88rem; border:1px solid var(--border);"></div>
+
+      <div id="buyerSection" class="buyer-fields">
+        <label>
+          Your Name (Optional)
+          <input id="buyerName" type="text" placeholder="Enter your name" />
+        </label>
+        <label>
+          Your Phone Number (Optional)
+          <input id="buyerPhone" type="tel" placeholder="Enter your mobile number" />
+        </label>
+      </div>
+
+      <div class="choice-group">
+        <div class="choice-label">1. Do a Phone Call</div>
+        <div class="modal-actions" style="margin-top:0;">
+          <a href="tel:8181052104" class="btn btn-outline">Call Shopkeeper: 8181052104</a>
+          <a href="tel:9305154244" class="btn btn-outline">Call Shopkeeper: 9305154244</a>
+        </div>
+
+        <div class="choice-label" style="margin-top:6px;">2. DM on WhatsApp (Auto-Fills Your &amp; Shop Details)</div>
+        <div class="modal-actions" style="margin-top:0;">
+          <a id="modalWhatsapp" href="#" target="_blank" rel="noopener" class="btn btn-primary">DM on WhatsApp Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SHOP_DETAILS = {
+      shopName: "SR Footwear",
+      owner: "Mr. Waseek Ahmed Khan",
+      address: "Near M. Bharati School, Baz Bahadur, Azamgarh, Uttar Pradesh",
+      phones: "8181052104 / 9305154244",
+      whatsappNumber: "918181052104"
+    };
+
+    const products = [
+      { id: 1, name: "Ekta Classic Lace-Up School Shoe", brand: "Ekta / Ektara", cat: "Shoes", price: 499, img: "images/ekta-lace.jpg", desc: "Durable black lace-up school shoe with cushioned insole and sturdy grip sole." },
+      { id: 2, name: "Ekta Gold Velcro School Shoe", brand: "Ekta / Ektara", cat: "Shoes", price: 479, img: "images/ekta-velcro.jpg", desc: "Easy strap-on black school shoe crafted for all-day student comfort." },
+      { id: 3, name: "APL Pro Max Black Flip-Flop", brand: "APL", cat: "Slippers", price: 399, img: "images/apl-promax.jpg", desc: "Ergonomic textured footbed flip-flop designed for everyday durability." },
+      { id: 4, name: "APL Peace Pro Slide (MAX-546)", brand: "APL", cat: "Slippers", price: 449, img: "images/apl-peace.jpg", desc: "Sporty white-and-navy wide-strap slide with soft EVA cushioning." },
+      { id: 5, name: "APL Blue & Grey Comfort Slide", brand: "APL", cat: "Slippers", price: 429, img: "images/apl-slide.jpg", desc: "Lightweight daily slide featuring bold blue strap branding." },
+      { id: 6, name: "Flite Tan Kolhapuri Buckle Sandal", brand: "Flite", cat: "Sandals", price: 599, img: "images/flite-kolhapuri.jpg", desc: "Classic tan ethnic-inspired toe-ring sandal with dual metallic buckles." },
+      { id: 7, name: "Flite Green Dual-Buckle Toe Sandal", brand: "Flite", cat: "Sandals", price: 629, img: "images/flite-buckle.jpg", desc: "Deep green comfort footbed sandal built for casual everyday wear." },
+      { id: 8, name: "Flite Navy Buckle Toe Sandal", brand: "Flite", cat: "Sandals", price: 599, img: "images/flite-navy.jpg", desc: "Navy blue strap sandal with contoured sole and adjustable buckles." },
+      { id: 9, name: "Flite Olive Two-Strap Buckle Slide", brand: "Flite", cat: "Sandals", price: 649, img: "images/flite-olive.jpg", desc: "Open-toe olive double-buckle slide offering relaxed breathability." },
+      { id: 10, name: "Sparx Black Chunky Sport Shoe", brand: "Sparx / Relaxo", cat: "Shoes", price: 1499, img: "images/sparx-black.jpg", desc: "Bold athletic sneaker with sculpted white outsole and padded collar." },
+      { id: 11, name: "Sparx Mint Mesh Running Shoe", brand: "Sparx / Relaxo", cat: "Shoes", price: 1399, img: "images/sparx-mint.jpg", desc: "Breathable mint-grey knit runner built for lightweight daily movement." },
+      { id: 12, name: "Sparx Dark Navy Air-Cushion Shoe", brand: "Sparx / Relaxo", cat: "Shoes", price: 1599, img: "images/sparx-navy.jpg", desc: "Sleek dark training shoe with responsive cushioned heel unit." },
+      { id: 13, name: "Sparx Grey Trail Running Shoe", brand: "Sparx / Relaxo", cat: "Shoes", price: 1699, img: "images/sparx-grey.jpg", desc: "Rugged multi-surface sports shoe with high-traction tread pattern." },
+      { id: 14, name: "Bahamas Sky Blue Hawaii Slipper", brand: "Bahamas / Relaxo", cat: "Slippers", price: 199, img: "images/bahamas-sky.jpg", desc: "Soft rubber daily-wear Hawaii flip-flop in pastel sky blue." },
+      { id: 15, name: "Bahamas Grey Molded Ortho Slipper", brand: "Bahamas / Relaxo", cat: "Slippers", price: 349, img: "images/bahamas-grey.jpg", desc: "One-piece molded grey slipper providing contoured arch support." },
+      { id: 16, name: "Bahamas Royal Blue Hawaii Slipper", brand: "Bahamas / Relaxo", cat: "Slippers", price: 199, img: "images/bahamas-blue.jpg", desc: "Vibrant royal blue classic flip-flop with anti-slip textured base." },
+      { id: 17, name: "Bahamas Dusty Pink Hawaii Slipper", brand: "Bahamas / Relaxo", cat: "Slippers", price: 199, img: "images/bahamas-pink.jpg", desc: "Lightweight pink everyday flip-flop crafted for relaxed home wear." },
+      { id: 18, name: "Aqualite EVA Breathable Clog", brand: "Aqualite", cat: "Slippers", price: 499, img: "images/aqualite-eva.jpg", desc: "Water-friendly perforated EVA clog with adjustable heel strap." },
+      { id: 19, name: "Aqualite PU Brown Criss-Cross Sandal", brand: "Aqualite", cat: "Sandals", price: 549, img: "images/aqualite-pu.jpg", desc: "Soft PU footbed sandal with warm tan buckle strap design." },
+      { id: 20, name: "Aqualite Navy & White Hawaii Slipper", brand: "Aqualite", cat: "Slippers", price: 249, img: "images/aqualite-hawai.jpg", desc: "Grip-textured navy footbed flip-flop ideal for wet surfaces." },
+      { id: 21, name: "Aqualite Teal Active Sport Shoe", brand: "Aqualite", cat: "Shoes", price: 1199, img: "images/aqualite-sport.jpg", desc: "Sporty teal running sneaker featuring flexible cushioned outsole." },
+      { id: 22, name: "Aqualite Brown DIP Fisherman Sandal", brand: "Aqualite", cat: "Sandals", price: 599, img: "images/aqualite-dip.jpg", desc: "Sturdy closed-front DIP sandal offering durable daily protection." }
+    ];
+
+    const fallbackSvg = `<svg class="fallback-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16s1.5-2 4-2 4 2 7 2 6-1 9-3v4c0 1-1 2-2 2H4c-1 0-2-1-2-2v-1z"/><path d="M6 14l2-7h4l3 5"/></svg>`;
+
+    const grid = document.getElementById('productGrid');
+    const searchInput = document.getElementById('searchInput');
+    const brandSelect = document.getElementById('brandSelect');
+    const pills = document.querySelectorAll('.pill');
+    let activeCat = 'All';
+    let selectedProduct = null;
+
+    function renderProducts() {
+      const q = searchInput.value.trim().toLowerCase();
+      const b = brandSelect.value;
+
+      const filtered = products.filter(p => {
+        const matchCat = activeCat === 'All' || p.cat === activeCat;
+        const matchBrand = b === 'All' || p.brand === b;
+        const matchQuery = p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
+        return matchCat && matchBrand && matchQuery;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">No products found matching your search. Try resetting the filters.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="card">
+          <div class="card-media">
+            <span class="brand-badge">${p.brand}</span>
+            <img src="${p.img}" alt="${p.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            ${fallbackSvg}
+          </div>
+          <div class="card-body">
+            <div class="card-cat">${p.cat}</div>
+            <h3 class="card-title">${p.name}</h3>
+            <div class="card-price-row">
+              <span class="price">₹${p.price}</span>
+              <span class="mrp-note">Est. Market Value</span>
+            </div>
+            <div class="discount-note">In-store discount available on inquiry</div>
+            <div class="card-actions">
+              <button class="btn btn-outline" onclick="openModal(${p.id}, 'details')">Details</button>
+              <button class="btn btn-primary" onclick="openModal(${p.id}, 'order')">Order Now</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterByCat(cat) {
+      activeCat = cat;
+      pills.forEach(p => p.classList.toggle('active', p.dataset.cat === cat));
+      renderProducts();
+    }
+
+    pills.forEach(btn => {
+      btn.addEventListener('click', () => filterByCat(btn.dataset.cat));
+    });
+    searchInput.addEventListener('input', renderProducts);
+    brandSelect.addEventListener('change', renderProducts);
+
+    const modal = document.getElementById('orderModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalDetails = document.getElementById('modalDetails');
+    const modalWhatsapp = document.getElementById('modalWhatsapp');
+    const buyerNameInput = document.getElementById('buyerName');
+    const buyerPhoneInput = document.getElementById('buyerPhone');
+
+    function updateWhatsappLink() {
+      if (!selectedProduct) return;
+      const buyerName = buyerNameInput.value.trim() || "Not provided";
+      const buyerPhone = buyerPhoneInput.value.trim() || "Not provided";
+
+      const message =
+        `Hello ${SHOP_DETAILS.shopName} (Shopkeeper / Owner: ${SHOP_DETAILS.owner}),\n` +
+        `Store: ${SHOP_DETAILS.shopName}, ${SHOP_DETAILS.address}\n` +
+        `Shop Contact: ${SHOP_DETAILS.phones}\n\n` +
+        `Buyer Details:\n` +
+        `- Name: ${buyerName}\n` +
+        `- Phone: ${buyerPhone}\n\n` +
+        `Product Inquiry:\n` +
+        `- Item: ${selectedProduct.name}\n` +
+        `- Category: ${selectedProduct.cat}\n` +
+        `- Brand: ${selectedProduct.brand}\n` +
+        `- Est. Market Value: ₹${selectedProduct.price}\n` +
+        `I want to buy this ${selectedProduct.cat.toLowerCase()} (shoes/slippers/sandals). Please let me know availability and discount details.`;
+
+      modalWhatsapp.href = `https://wa.me/${SHOP_DETAILS.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    }
+
+    buyerNameInput.addEventListener('input', updateWhatsappLink);
+    buyerPhoneInput.addEventListener('input', updateWhatsappLink);
+
+    window.openModal = function(id, mode) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      selectedProduct = p;
+      modalTitle.textContent = mode === 'order' ? 'Order: Call or DM on WhatsApp' : p.name;
+      modalDesc.textContent = mode === 'order'
+        ? 'Online checkout is not available. Tap a number to call or fill your name and phone number below to DM on WhatsApp.'
+        : p.desc;
+      modalDetails.innerHTML = `
+        <strong>Product:</strong> ${p.name} (${p.cat})<br/>
+        <strong>Brand:</strong> ${p.brand}<br/>
+        <strong>Est. Market Value:</strong> ₹${p.price} (Discount available on call)<br/>
+        <strong>Shopkeeper:</strong> ${SHOP_DETAILS.owner}
+      `;
+      updateWhatsappLink();
+      modal.classList.add('open');
+    };
+
+    document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+    renderProducts();
+  </script>
+</body>
+</html>
